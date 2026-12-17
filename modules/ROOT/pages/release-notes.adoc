@@ -7,6 +7,35 @@
 
 The xref:index.adoc[Couchbase Power BI Connector] lets you connect Microsoft Power BI to your Couchbase data sources for interactive data visualization.
 
+[#odbc-2-1]
+== ODBC Driver 2.1 (2026-12-22)
+
+Couchbase ODBC driver 2.1 is a maintenance release that works with Power BI Connector 2.0.
+It includes the following changes:
+
+* The Windows installer now upgrades an earlier version of the driver in place.
+Earlier installers failed with msiexec error 1638 when a previous version was installed.
+
+* The driver now sends the server name on Transport Layer Security (TLS) connections by using Server Name Indication (SNI).
+You can now connect through a proxy, load balancer, or web application firewall that routes traffic by SNI.
+
+* When the driver bootstraps over HTTP, it now requests `/pools/default/nodeServicesStreaming` without a trailing slash.
+
+* When you select *Collect Logs*, the driver now creates the log folder if it does not exist.
+If the driver cannot create a log file, its error message now includes the file name.
+
+* The driver includes updated third-party libraries with security fixes:
++
+--
+** OpenSSL 3.5.10, upgraded from 3.3.0.
+** POCO C++ Libraries 1.15.4, with their bundled PCRE2, zlib, and double-conversion libraries.
+** A hardened cJSON parser that limits parsing to its input length and nesting depth.
+--
+
+.Download
+* ODBC driver: https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-2.1.102-win64.msi[couchbase-odbc-2.1.102-win64.msi]
+** For dependency licenses, see the https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-driver-2.1-notices.txt[ODBC Driver Notices File].
+
 [#v-2-0]
 == Version 2.0 (2026-10-19)
 
