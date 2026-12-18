@@ -30,10 +30,13 @@ You can now connect through a firewall or reverse proxy that allows only that ex
 * When you select *Collect Logs*, the driver now creates the log folder, `Documents\Power BI Desktop\Custom Connectors`, if it does not exist.
 If the driver cannot create a log file, its error message now names the file and explains how to fix the problem.
 
+* The driver is now built against OpenSSL 3.5.10, upgraded from 3.3.0.
+Install or upgrade to OpenSSL 3.5.x to get its security fixes.
+For more information, see xref:index.adoc#install-openssl[Install OpenSSL].
+
 * The driver includes updated third-party libraries with security fixes:
 +
 --
-** OpenSSL 3.5.10, upgraded from 3.3.0.
 ** POCO C++ Libraries 1.15.4, with their bundled PCRE2, zlib, and double-conversion libraries.
 ** A hardened cJSON parser that limits parsing to its input length and nesting depth.
 --
@@ -46,6 +49,7 @@ On computers with AppLocker or Windows Defender Application Control (WDAC) polic
 .Download
 * ODBC driver: https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-2.1.102-win64.msi[couchbase-odbc-2.1.102-win64.msi]
 ** For dependency licenses, see the https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-driver-2.1-notices.txt[ODBC Driver Notices File].
+* OpenSSL: https://slproweb.com/products/Win32OpenSSL.html[Win64 OpenSSL v3.5.x Light]
 
 [#v-2-0]
 == Version 2.0 (2026-10-19)
