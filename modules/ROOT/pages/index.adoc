@@ -129,12 +129,13 @@ openssl version
 
 To install the Couchbase ODBC driver:
 
-. Download `couchbase-odbc-2.0.104-win64.msi` from https://packages.couchbase.com/releases/couchbase-odbc-driver/2.0/couchbase-odbc-2.0.104-win64.msi[].
+. Download `couchbase-odbc-2.1.102-win64.msi` from https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-2.1.102-win64.msi[].
 For more information, see xref:release-notes.adoc[Release Notes].
 
 . Double-click the file to open the *Couchbase ODBC Setup Wizard*.
 
 . Install the ODBC drivers from the downloaded file.
+If an earlier version of the driver is installed, the installer upgrades it in place.
 This installation provides both ANSI and Unicode drivers.
 
 == Install the Couchbase Power BI Connector

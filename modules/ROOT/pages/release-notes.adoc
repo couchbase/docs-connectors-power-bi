@@ -7,6 +7,50 @@
 
 The xref:index.adoc[Couchbase Power BI Connector] lets you connect Microsoft Power BI to your Couchbase data sources for interactive data visualization.
 
+[#odbc-2-1]
+== ODBC Driver 2.1 (2026-12-22)
+
+Couchbase ODBC driver 2.1 is a maintenance release that works with Power BI Connector 2.0.
+It includes the following changes:
+
+* The Windows installer now upgrades an earlier version of the driver in place.
+Earlier installers failed with msiexec error 1638 when a previous version was installed.
+Data source names (DSNs) that you created with version 2.0 keep working after the upgrade.
+The upgrade replaces the sample DSNs, *Couchbase DSN (ANSI)* and *Couchbase DSN (Unicode)*, so any changes you made to them go back to their defaults.
+The installer refuses to install version 2.0 over version 2.1.
+
+* The driver now sends the server name on Transport Layer Security (TLS) connections by using Server Name Indication (SNI).
+You can now connect through a proxy, load balancer, or web application firewall that routes traffic by SNI.
+Before this change, these services refused the driver's connections, and the connection failed with a `Connection not open` error.
+When you connect by IP address, the driver does not send a server name.
+
+* When the driver bootstraps over HTTP, it now requests `/pools/default/nodeServicesStreaming` without a trailing slash.
+You can now connect through a firewall or reverse proxy that allows only that exact path.
+
+* When you select *Collect Logs*, the driver now creates the log folder, `Documents\Power BI Desktop\Custom Connectors`, if it does not exist.
+If the driver cannot create a log file, its error message now names the file and explains how to fix the problem.
+
+* The driver is now built against OpenSSL 3.5.10, upgraded from 3.3.0.
+Install or upgrade to OpenSSL 3.5.x to get its security fixes.
+For more information, see xref:index.adoc#install-openssl[Install OpenSSL].
+
+* The driver includes updated third-party libraries with security fixes:
++
+--
+** POCO C++ Libraries 1.15.4, with their bundled PCRE2, zlib, and double-conversion libraries.
+** A hardened cJSON parser that limits parsing to its input length and nesting depth.
+--
+
+.Known issue
+* As in earlier releases, the installer and the driver DLLs are not code-signed.
+When you run the installer, Windows SmartScreen shows an unknown publisher warning.
+On computers with AppLocker or Windows Defender Application Control (WDAC) policies, these policies can block the installation or stop the driver DLLs from loading.
+
+.Download
+* ODBC driver: https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-2.1.102-win64.msi[couchbase-odbc-2.1.102-win64.msi]
+** For dependency licenses, see the https://packages.couchbase.com/releases/couchbase-odbc-driver/2.1/couchbase-odbc-driver-2.1-notices.txt[ODBC Driver Notices File].
+* OpenSSL: https://slproweb.com/products/Win32OpenSSL.html[Win64 OpenSSL v3.5.x Light]
+
 [#v-2-0]
 == Version 2.0 (2026-10-19)
 
