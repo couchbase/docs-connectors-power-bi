@@ -42,7 +42,7 @@ For more information, see xref:index.adoc#install-openssl[Install OpenSSL].
 --
 
 .Known issue
-* As in earlier releases, the installer and the driver DLLs are not code-signed.
+* The installer and the driver DLLs are not code-signed.
 When you run the installer, Windows SmartScreen shows an unknown publisher warning.
 On computers with AppLocker or Windows Defender Application Control (WDAC) policies, these policies can block the installation or stop the driver DLLs from loading.
 
