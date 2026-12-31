@@ -141,7 +141,7 @@ The supported and tested dependencies of this release are:
 
 ** See the https://packages.couchbase.com/releases/couchbase-odbc-driver/1.1/couchbase-odbc-driver-1.1-notices.txt[Notices File] for dependency licenses for the ODBC Driver.
 
-* https://slproweb.com/download/Win64OpenSSL_Light-3_3_1.msi[Win64 OpenSSL v3.3.x Light]
+* https://slproweb.com/products/Win32OpenSSL.html[Win64 OpenSSL v3.3.x Light]
 
 [#v-1-0]
 == Version 1.0 (2024-01-25)
